@@ -20,7 +20,8 @@ function readName(
 ): { name: string; next: number } {
   const labels: string[] = [];
   let next = -1;
-  for (let jumps = 0; ;) {
+  let jumps = 0;
+  while (true) {
     const length = bytes[offset];
     if (length === undefined) throw new RangeError("truncated name");
     if (length === 0)
