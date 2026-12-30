@@ -92,12 +92,12 @@ the build stops and the version you already have stays live.
 
 ## Adjust what is blocked
 
-| To do this | Edit | Then |
-| --- | --- | --- |
-| Unblock a domain | `my-allow.txt` | `pnpm run deploy` |
-| Block another domain | `my-block.txt` | `pnpm run deploy` |
-| Add a list, or a regional one | `lists.json` > `lists` | `pnpm run deploy` |
-| Block more aggressively | `lists.json` > `options` | `pnpm run deploy` |
+| To do this                    | Edit                                | Then              |
+| ----------------------------- | ----------------------------------- | ----------------- |
+| Unblock a domain              | `my-allow.txt`                      | `pnpm run deploy` |
+| Block another domain          | `my-block.txt`                      | `pnpm run deploy` |
+| Add a list, or a regional one | `lists.json` > `lists`              | `pnpm run deploy` |
+| Block more aggressively       | `lists.json` > `options`            | `pnpm run deploy` |
 | Use another upstream resolver | `cloudflare.config.ts` > `UPSTREAM` | `pnpm run deploy` |
 
 uBlock Origin's own lists come from the [`filters/`](https://github.com/uBlockOrigin/uAssets/tree/master/filters)
@@ -147,12 +147,12 @@ pnpm run typecheck
 `pnpm run build` compiles the lists. `cf dev` and `cf deploy` bundle the Worker with Vite. Node.js
 runs the scripts and tests as TypeScript directly, so they have no build step.
 
-| File | Purpose |
-| --- | --- |
-| `cloudflare.config.ts` | Worker name, settings and variables |
-| `scripts/parse-rules.ts` | Converts filter syntax to domain rules |
+| File                     | Purpose                                                    |
+| ------------------------ | ---------------------------------------------------------- |
+| `cloudflare.config.ts`   | Worker name, settings and variables                        |
+| `scripts/parse-rules.ts` | Converts filter syntax to domain rules                     |
 | `scripts/build-lists.ts` | Downloads the lists, applies safety checks, writes `dist/` |
-| `src/index.ts` | Routes, token check, DoH handling |
-| `src/blocklist.ts` | Binary search over the compiled list |
-| `src/dns.ts` | DNS message parsing and answers |
-| `src/apple-profile.ts` | Apple configuration profile |
+| `src/index.ts`           | Routes, token check, DoH handling                          |
+| `src/blocklist.ts`       | Binary search over the compiled list                       |
+| `src/dns.ts`             | DNS message parsing and answers                            |
+| `src/apple-profile.ts`   | Apple configuration profile                                |

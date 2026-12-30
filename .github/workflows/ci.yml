@@ -2,7 +2,7 @@ name: Update blocklists
 
 on:
   schedule:
-    - cron: '23 18 * * *' # Every day at 18:23 UTC
+    - cron: "23 18 * * *" # Every day at 18:23 UTC
   workflow_dispatch:
   push:
     branches: [main]

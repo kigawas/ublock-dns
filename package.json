@@ -11,10 +11,13 @@
     "build": "node scripts/build-lists.ts",
     "dev": "cf dev",
     "deploy": "pnpm run build && cf deploy",
+    "check": "biome check",
+    "check:fix": "biome check --fix",
     "test": "node --test",
     "typecheck": "cf workers types && tsc -b"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.12",
     "@cloudflare/vite-plugin": "^2.2.3",
     "@types/dns-packet": "^5.6.5",
     "@types/node": "^24.19.5",
