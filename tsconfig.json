@@ -1,0 +1,5 @@
+{
+  // The Worker and Node.js declare conflicting globals, so each gets its own project.
+  "files": [],
+  "references": [{ "path": "./tsconfig.worker.json" }, { "path": "./tsconfig.node.json" }]
+}

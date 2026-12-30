@@ -1,0 +1,27 @@
+{
+  "name": "ublock-dns",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Private ad-blocking DNS-over-HTTPS resolver on Cloudflare Workers, compiled from uBlock Origin's filter lists",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build-lists.ts",
+    "dev": "cf dev",
+    "deploy": "pnpm run build && cf deploy",
+    "test": "node --test",
+    "typecheck": "cf workers types && tsc -b"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@types/dns-packet": "^5.6.5",
+    "@types/node": "^24.19.5",
+    "cf": "^1.4.0",
+    "dns-packet": "^5.6.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0"
+}

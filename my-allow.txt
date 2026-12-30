@@ -1,0 +1,3 @@
+# Domains that must always resolve, one per line. Subdomains are included.
+# This beats every downloaded list. Example:
+# www.googleadservices.com
